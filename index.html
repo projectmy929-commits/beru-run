@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070b18"><title>BERU RUN: NEON APEX</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="game"></div>
+<header class="hud hidden" id="hud"><div><small>DISTANCE</small><b id="score">0</b></div><div><small>COINS</small><b id="coins">0</b></div><button id="pauseBtn">Ⅱ</button></header>
+<section class="screen" id="menu">
+  <div class="brand">BERU <span>RUN</span></div><p class="tag">NEON APEX</p>
+  <p class="intro">RUN THE CITY. BEAT THE CHASE.</p>
+  <button class="primary" id="playBtn">PLAY</button>
+  <div class="menurow"><button id="hangarBtn">HANGAR</button><button id="statsBtn">STATS</button></div>
+  <p class="hint">Swipe ← → to move · ↑ jump · ↓ slide</p>
+</section>
+<section class="screen hidden" id="hangar"><h1>HANGAR</h1><div class="tabs"><button data-tab="runners" class="active">RUNNERS</button><button data-tab="pets">PETS</button><button data-tab="cities">CITIES</button></div><div id="items" class="items"></div><button id="hangarBack">BACK</button></section>
+<section class="screen hidden" id="stats"><h1>RUN STATS</h1><p id="statsText"></p><button id="statsBack">BACK</button></section>
+<section class="screen hidden" id="pause"><h1>PAUSED</h1><button class="primary" id="resumeBtn">RESUME</button><button id="restartBtn">RESTART</button><button id="quitBtn">QUIT</button></section>
+<section class="screen hidden" id="over"><h1>RUN OVER</h1><p id="finalScore"></p><button class="primary" id="againBtn">RUN AGAIN</button><button id="overMenuBtn">MENU</button></section>
+<div class="controls hidden" id="controls"><button data-move="left">◀</button><button data-move="jump">▲</button><button data-move="slide">▼</button><button data-move="right">▶</button></div>
+<div id="toast"></div>
+<script type="module" src="./js/main.js"></script>
+</body></html>
