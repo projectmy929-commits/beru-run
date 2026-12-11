@@ -1,0 +1,11 @@
+import {save,persist} from "./save.js";import {show,renderHangar,toast} from "./ui.js";import {startRun,move,pause,resume} from "./game.js";import {applyTheme} from "./three-core.js";import {buildWorld} from "./world.js";
+applyTheme(save.selectedTheme);buildWorld();show("menu");
+document.getElementById("playBtn").onclick=startRun;document.getElementById("againBtn").onclick=startRun;document.getElementById("pauseBtn").onclick=pause;document.getElementById("resumeBtn").onclick=resume;document.getElementById("restartBtn").onclick=startRun;
+document.getElementById("quitBtn").onclick=()=>{show("menu");document.getElementById("hud").classList.add("hidden");document.getElementById("controls").classList.add("hidden")};
+document.getElementById("overMenuBtn").onclick=()=>show("menu");
+document.getElementById("hangarBtn").onclick=()=>{renderHangar();show("hangar")};document.getElementById("hangarBack").onclick=()=>show("menu");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderHangar(b.dataset.tab)});
+document.getElementById("statsBtn").onclick=()=>{document.getElementById("statsText").textContent=`Runs: ${save.runs} · Best: ${save.best} m · Banked coins: ${save.coins}`;show("stats")};document.getElementById("statsBack").onclick=()=>show("menu");
+document.querySelectorAll("[data-move]").forEach(b=>b.onclick=()=>move(b.dataset.move));
+addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();if(e.key==="ArrowLeft"||e.key==="a")move("left");if(e.key==="ArrowRight"||e.key==="d")move("right");if(e.key==="ArrowUp"||e.key===" ")move("jump");if(e.key==="ArrowDown"||e.key==="s")move("slide");if(e.key==="Escape")pause()});
+let sx=0,sy=0;document.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});document.addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?"right":"left");else move(dy<0?"jump":"slide")},{passive:true});
